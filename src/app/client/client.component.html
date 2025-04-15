@@ -1,0 +1,105 @@
+<div class="container mt-4">
+
+  <h4 class="mb-3 text-center text-primary">{{ isEditMode ? 'Modifier un Client' : 'Créer un Client' }}</h4>
+
+  <form [formGroup]="clientForm" (ngSubmit)="saveClient()">
+    <div class="row g-2 mb-3">
+      <div class="col-md-3">
+        <label class="form-label small">Prénom</label>
+        <input type="text" formControlName="firstname" class="form-control form-control-sm border-info"/>
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label small">Nom</label>
+        <input type="text" formControlName="lastname" class="form-control form-control-sm border-info"/>
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label small">Email</label>
+        <input type="email" formControlName="email" class="form-control form-control-sm border-success"/>
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label small">Adresse</label>
+        <input type="text" formControlName="adresse" class="form-control form-control-sm border-success"/>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-center gap-2 mb-4">
+      <button type="submit" class="btn btn-sm btn-info text-white" [disabled]="clientForm.invalid">
+        {{ isEditMode ? 'Modifier' : 'Créer' }}
+      </button>
+
+      <button type="button" class="btn btn-sm btn-light border-secondary" (click)="resetForm()">
+        Annuler
+      </button>
+    </div>
+  </form>
+
+  <h5 class="mb-3 text-center text-success">Liste des Clients</h5>
+
+  <!-- Recherche par ID -->
+  <div class="row mb-3">
+    <div class="col-md-6 offset-md-3">
+      <input type="number"
+             class="form-control form-control-sm"
+             placeholder="Rechercher par ID..."
+             [(ngModel)]="searchId"
+             (ngModelChange)="filterClientsById()"/>
+      <button class="btn btn-sm btn-outline-secondary mt-2" (click)="clearSearch()">
+        Réinitialiser
+      </button>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="table-responsive">
+    <table class="table table-sm table-hover table-bordered align-middle text-center">
+      <thead class="table-primary small">
+      <tr>
+        <th>Prénom</th>
+        <th>Nom</th>
+        <th>Email</th>
+        <th>Adresse</th>
+        <th>Actions</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let client of filteredClients">
+        <td class="small">{{ client.firstname }}</td>
+        <td class="small">{{ client.lastname }}</td>
+        <td class="small">{{ client.email }}</td>
+        <td class="small">{{ client.adresse }}</td>
+        <td>
+          <div class="d-flex justify-content-center gap-1">
+            <button class="btn btn-sm btn-outline-primary" (click)="editClient(client)">Modifier</button>
+            <button class="btn btn-sm btn-outline-danger" (click)="deleteClient(client.id!)">Supprimer</button>
+          </div>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+
+  <!-- Table -->
+  <div class="table-responsive">
+    <table class="table table-sm table-hover table-bordered align-middle text-center">
+      <thead class="table-primary small">
+      <tr>
+        <th>Id</th>
+        <th>Nom</th>
+        <th>Code Couleur</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let data of lignes">
+        <td class="small">{{ data.id }}</td>
+        <td class="small">{{ data.nom }}</td>
+        <td class="small">{{ data.codeCouleur }}</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>

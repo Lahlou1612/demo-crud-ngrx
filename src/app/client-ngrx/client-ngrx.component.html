@@ -1,0 +1,98 @@
+<div class="container mt-4">
+
+  <h4 class="mb-3 text-center text-primary">{{ isEditMode ? 'Modifier un Client' : 'Créer un Client' }}</h4>
+
+  <form [formGroup]="clientForm" (ngSubmit)="saveClient()">
+    <div class="row g-2 mb-3">
+      <div class="col-md-3">
+        <label [for]="controlsNames.firstname" class="form-label small">Prénom</label>
+        <input type="text"
+               class="form-control form-control-sm"
+               [name]="controlsNames.firstname"
+               [id]="controlsNames.firstname"
+               [formControlName]="controlsNames.firstname" />
+      </div>
+
+      <div class="col-md-3">
+        <label [for]="controlsNames.lastname" class="form-label small">Nom</label>
+        <input type="text"
+               class="form-control form-control-sm"
+               [name]="controlsNames.lastname"
+               [id]="controlsNames.lastname"
+               [formControlName]="controlsNames.lastname" />
+      </div>
+
+      <div class="col-md-3">
+        <label [for]="controlsNames.email" class="form-label small">Email</label>
+        <input type="email"
+               class="form-control form-control-sm"
+               [name]="controlsNames.email"
+               [id]="controlsNames.email"
+               [formControlName]="controlsNames.email" />
+      </div>
+
+      <div class="col-md-3">
+        <label [for]="controlsNames.adresse" class="form-label small">Adresse</label>
+        <input type="text"
+               class="form-control form-control-sm"
+               [name]="controlsNames.adresse"
+               [id]="controlsNames.adresse"
+               [formControlName]="controlsNames.adresse" />
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-center gap-2 mb-4">
+      <button type="submit" class="btn btn-sm btn-primary" [disabled]="clientForm.invalid">
+        {{ isEditMode ? 'Modifier' : 'Créer' }}
+      </button>
+
+      <button type="button" class="btn btn-sm btn-secondary" (click)="resetForm()">
+        Annuler
+      </button>
+    </div>
+  </form>
+
+  <h5 class="mb-3 text-center text-success">Liste des Clients</h5>
+
+  <div class="row mb-3">
+    <div class="col-md-6 offset-md-3">
+      <input type="number"
+             class="form-control form-control-sm"
+             placeholder="Rechercher par ID..."
+             [(ngModel)]="searchId"
+             (ngModelChange)="filterClientsById()" />
+      <button class="btn btn-sm btn-outline-secondary mt-2" (click)="clearSearch()">
+        Réinitialiser
+      </button>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-sm table-striped table-bordered align-middle text-center">
+      <thead class="table-dark small">
+      <tr>
+        <th>Prénom</th>
+        <th>Nom</th>
+        <th>Email</th>
+        <th>Adresse</th>
+        <th>Actions</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let client of displayedClients">
+        <td class="small">{{ client.firstname }}</td>
+        <td class="small">{{ client.lastname }}</td>
+        <td class="small">{{ client.email }}</td>
+        <td class="small">{{ client.adresse }}</td>
+        <td>
+          <div class="d-flex justify-content-center gap-1">
+            <button class="btn btn-sm btn-warning" (click)="editClient(client)">Modifier</button>
+            <button class="btn btn-sm btn-danger" (click)="deleteClient(client.id!)">Supprimer</button>
+          </div>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
